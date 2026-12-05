@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاتورة — مولد فواتير عربي جاهز للطباعة</title>
+<meta name="description" content="اكتب بنود الفاتورة وبيانات العميل، والإجمالي بيتحسب لوحده، واطبعها أو احفظها PDF. مجاني، من غير تسجيل، وبياناتك بتفضل على جهازك.">
+<style>
+:root{--ink:#101418;--ink2:#3a4450;--muted:#77828f;--line:#e3e8ef;--bg:#f6f8fb;--card:#fff;--accent:#1d4f91;--accent2:#163d70;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .in{max-width:1180px;margin:auto;padding:.85rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-style:normal}
+.btn{border:1.5px solid transparent;background:var(--accent);color:#fff;border-radius:999px;padding:.62rem 1.15rem;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:.42rem .85rem;font-size:.85rem}
+.layout{max-width:1180px;margin:auto;padding:1.2rem 1rem 3rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.2rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.panel h2{margin:0 0 .8rem;font-size:1.05rem}
+label.f{display:block;margin-bottom:.7rem}
+label.f span{display:block;font-size:.8rem;font-weight:700;margin-bottom:.25rem;color:var(--ink2)}
+input,textarea,select{width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.item-row{display:grid;grid-template-columns:minmax(0,1.5fr) 90px 110px 110px 34px;grid-template-areas:"d q p t x";gap:.5rem;align-items:end;margin-bottom:.6rem}
+.item-row .iw{grid-area:d}.item-row .iq{grid-area:q}.item-row .ip{grid-area:p}
+.item-row .it{grid-area:t;text-align:left;padding-bottom:.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent2)}
+.item-row .it span{display:block;font-size:.68rem;font-weight:700;color:var(--muted);margin-bottom:-.15rem}
+.item-row .x{grid-area:x;align-self:end;margin-bottom:.1rem}
+.item-row label{margin:0}
+.item-row .lbl{display:block;font-size:.72rem;font-weight:700;color:var(--ink2);margin-bottom:.2rem}
+@media(max-width:900px){
+  .item-row{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"d d x" "q p t";gap:.45rem .5rem}
+  .item-row .it{padding-bottom:.55rem}
+  .item-row .x{justify-self:start;align-self:start}
+}
+.sect{border-top:1px dashed var(--line);margin-top:.9rem;padding-top:.9rem}
+.sect h3{margin:0 0 .6rem;font-size:.9rem;color:var(--accent2)}
+.mini{font-size:.78rem;color:var(--muted)}
+.x{background:#fdeceb;color:#b3261e;border:0;border-radius:10px;padding:.55rem .7rem;font:inherit;font-weight:700;cursor:pointer;line-height:1}
+#inv{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;min-height:600px}
+#inv .head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:2px solid var(--accent);padding-bottom:.9rem;margin-bottom:1rem}
+#inv .biz{font-weight:800;font-size:1.15rem}
+#inv .biz small{display:block;font-weight:500;font-size:.8rem;color:var(--muted);margin-top:.15rem}
+#inv .no{text-align:left}
+#inv .no b{display:block;font-size:1.05rem;color:var(--accent)}
+#inv .no span{font-size:.8rem;color:var(--muted)}
+#inv .parties{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+#inv .box{border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem}
+#inv .box h4{margin:0 0 .25rem;font-size:.75rem;color:var(--muted);font-weight:700}
+#inv .box p{margin:0;font-size:.9rem}
+#inv table{width:100%;border-collapse:collapse;font-size:.88rem}
+#inv th{background:#eef3fb;color:var(--accent2);text-align:right;font-size:.78rem;padding:.5rem .6rem;border-radius:8px}
+#inv td{padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+#inv td.num{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+#inv .sums{margin-top:.9rem;margin-inline-start:auto;width:min(100%,320px);font-size:.9rem}
+#inv .sums div{display:flex;justify-content:space-between;padding:.25rem 0}
+#inv .sums .tot{border-top:2px solid var(--accent);margin-top:.35rem;padding-top:.45rem;font-weight:800;font-size:1.05rem;color:var(--accent2)}
+#inv .sums .due{color:#b3261e}
+#inv .notes{margin-top:1rem;font-size:.85rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:.7rem;white-space:pre-wrap}
+#inv .thanks{margin-top:1rem;text-align:center;font-size:.82rem;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}#inv{min-height:0}}
+@media print{
+  header.top,.panel,.hint,.ad-slot{display:none!important}
+  body{background:#fff}
+  .layout{display:block;padding:0;max-width:none}
+  #inv{border:0;border-radius:0;padding:0;min-height:0}
+  @page{margin:14mm}
+}
+.ad-slot{display:none}.ad-slot.on{display:block;width:100%;max-width:420px;overflow:hidden;margin:14px auto;min-height:60px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><i>ف</i> <span data-cms="title">فاتورة</span></div>
+  <div style="display:flex;gap:.5rem">
+    <button class="btn ghost sm" id="reset">فاتورة جديدة</button>
+    <button class="btn sm" id="print">طباعة / حفظ PDF</button>
+  </div>
+</div></header>
+
+<div class="ad-slot" data-slot="top"></div>
+
+<div class="layout">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>بيانات الفاتورة</h2>
+
+    <div class="row2">
+      <label class="f"><span>اسم النشاط</span><input data-k="bizName" placeholder="مطعم النخيل"></label>
+      <label class="f"><span>تليفون النشاط</span><input data-k="bizPhone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+    </div>
+    <label class="f"><span>عنوان النشاط</span><input data-k="bizAddr" placeholder="المعادي، القاهرة"></label>
+
+    <div class="sect">
+      <h3>العميل</h3>
+      <div class="row2">
+        <label class="f"><span>اسم العميل</span><input data-k="cliName" placeholder="شركة أو اسم شخص"></label>
+        <label class="f"><span>تليفون العميل</span><input data-k="cliPhone" inputmode="tel" placeholder="اختياري"></label>
+      </div>
+    </div>
+
+    <div class="sect">
+      <h3>الفاتورة</h3>
+      <div class="row2">
+        <label class="f"><span>رقم الفاتورة</span><input data-k="no" placeholder="INV-0001"></label>
+        <label class="f"><span>التاريخ</span><input data-k="date" type="date"></label>
+      </div>
+      <label class="f"><span>العملة</span>
+        <select data-k="cur">
+          <option value="ج.م">جنيه مصري (ج.م)</option>
+          <option value="ر.س">ريال سعودي (ر.س)</option>
+          <option value="د.إ">درهم إماراتي (د.إ)</option>
+          <option value="د.ك">دينار كويتي (د.ك)</option>
+          <option value="$">دولار ($)</option>
+          <option value="€">يورو (€)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sect">
+      <h3>البنود</h3>
+      <div id="items"></div>
+      <button class="btn ghost sm" type="button" id="addItem">+ بند جديد</button>
+    </div>
+
+    <div class="sect">
+      <h3>الحساب</h3>
+      <div class="row2">
+        <label class="f"><span>خصم (مبلغ)</span><input data-k="discount" inputmode="decimal" placeholder="0"></label>
+        <label class="f"><span>ضريبة (%)</span><input data-k="taxPct" inputmode="decimal" placeholder="0"></label>
+      </div>
+      <label class="f"><span>مدفوع مقدماً</span><input data-k="paid" inputmode="decimal" placeholder="0"></label>
+    </div>
+
+    <div class="sect">
+      <h3>ملاحظات</h3>
+      <textarea data-k="notes" placeholder="طريقة الدفع، مدة الصلاحية، أو أي شرط."></textarea>
+      <label class="f" style="margin-top:.7rem"><span>سطر الشكر أسفل الفاتورة</span><input data-k="thanks" placeholder="شكراً لتعاملكم معنا"></label>
+    </div>
+    <p class="mini" data-cms="note">كل حاجة بتتحفظ في المتصفح بتاعك بس. مفيش سيرفر ومفيش تسجيل.</p>
+  </form>
+
+  <div>
+    <div id="inv"></div>
+    <p class="hint mini" style="margin-top:.6rem">نصيحة: اطبع على A4، والمتصفح بيحوّل الصفحة لـPDF لو اخترت «حفظ كـPDF» في نافذة الطباعة.</p>
+  </div>
+</div>
+
+<div class="ad-slot" data-slot="mid"></div>
+<div class="ad-slot" data-slot="bottom"></div>
+
+<script src="ads.config.js"></script>
+<script src="cms.js"></script>
+<script src="ads.js"></script>
+<script>
+(function(){
+  var KEY = 'invoice_draft_v1';
+  var state = {
+    bizName:'', bizPhone:'', bizAddr:'', cliName:'', cliPhone:'',
+    no:'', date:'', cur:'ج.م', discount:'', taxPct:'', paid:'', notes:'', thanks:'شكراً لتعاملكم معنا',
+    items:[{desc:'',qty:'1',price:''}]
+  };
+
+  function todayISO(){
+    var d = new Date(), m = ('0'+(d.getMonth()+1)).slice(-2), day = ('0'+d.getDate()).slice(-2);
+    return d.getFullYear()+'-'+m+'-'+day;
+  }
+  function num(v){ var n = parseFloat(String(v).replace(/[^\d.-]/g,'')); return isFinite(n)? n : 0; }
+  function money(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){ var o = JSON.parse(raw); if(o && typeof o==='object'){ for(var k in state){ if(k in o) state[k]=o[k]; } if(!Array.isArray(state.items)||!state.items.length) state.items=[{desc:'',qty:'1',price:''}]; } }
+    }catch(e){}
+    if(!state.date) state.date = todayISO();
+    if(!state.no) state.no = 'INV-0001';
+  }
+
+  var form = document.getElementById('form');
+  var itemsBox = document.getElementById('items');
+  var inv = document.getElementById('inv');
+
+  function fillForm(){
+    form.querySelectorAll('[data-k]').forEach(function(el){ var k = el.getAttribute('data-k'); if(el.value !== String(state[k]||'')) el.value = state[k]||''; });
+    renderItems();
+  }
+
+  function renderItems(){
+    itemsBox.innerHTML = '';
+    state.items.forEach(function(it, i){
+      var row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<label class="iw"><span class="lbl">الوصف</span><input data-i="'+i+'" data-f="desc" placeholder="اسم الصنف أو الخدمة" value="'+esc(it.desc)+'"></label>' +
+        '<label class="iq"><span class="lbl">الكمية</span><input data-i="'+i+'" data-f="qty" inputmode="decimal" value="'+esc(it.qty)+'"></label>' +
+        '<label class="ip"><span class="lbl">السعر</span><input data-i="'+i+'" data-f="price" inputmode="decimal" value="'+esc(it.price)+'"></label>' +
+        '<div class="it"><span>الإجمالي</span>'+ (num(it.qty)*num(it.price)).toFixed(2) +'</div>' +
+        '<button type="button" class="x" data-del="'+i+'" title="حذف">×</button>';
+      itemsBox.appendChild(row);
+    });
+    itemsBox.querySelectorAll('input[data-i]').forEach(function(el){
+      el.addEventListener('input', function(){
+        var i = +el.getAttribute('data-i'), f = el.getAttribute('data-f');
+        state.items[i][f] = el.value;
+        save(); renderInvoice();
+        if(f !== 'desc'){ var cell = el.parentElement.parentElement.querySelector('.it'); if(cell) cell.innerHTML = '<span>الإجمالي</span>' + (num(state.items[i].qty)*num(state.items[i].price)).toFixed(2); }
+      });
+    });
+    itemsBox.querySelectorAll('[data-del]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i = +b.getAttribute('data-del');
+        if(state.items.length === 1){ state.items[0] = {desc:'',qty:'1',price:''}; }
+        else { state.items.splice(i,1); }
+        save(); renderItems(); renderInvoice();
+      });
+    });
+  }
+
+  function totals(){
+    var sub = state.items.reduce(function(s,it){ return s + num(it.qty)*num(it.price); }, 0);
+    var disc = Math.min(num(state.discount), sub);
+    var base = sub - disc;
+    var tax = base * num(state.taxPct) / 100;
+    var total = base + tax;
+    var paid = num(state.paid);
+    return {sub:sub, disc:disc, tax:tax, total:total, paid:paid, due: total - paid};
+  }
+
+  function renderInvoice(){
+    var t = totals(), c = state.cur || 'ج.م';
+    var rows = state.items.filter(function(it){ return (it.desc||'').trim() || num(it.qty)*num(it.price); }).map(function(it){
+      var line = num(it.qty)*num(it.price);
+      return '<tr><td>'+esc(it.desc||'—')+'</td><td class="num">'+esc(it.qty||'1')+'</td><td class="num">'+money(num(it.price))+'</td><td class="num">'+money(line)+'</td></tr>';
+    }).join('');
+    if(!rows) rows = '<tr><td colspan="4" class="mini" style="text-align:center;padding:1rem">لسه مفيش بنود. اكتب أول بند من الشمال.</td></tr>';
+
+    inv.innerHTML =
+      '<div class="head">' +
+        '<div class="biz">'+ (esc(state.bizName) || 'اسم النشاط') +'<small>'+ (esc(state.bizPhone)? esc(state.bizPhone)+' · ':'') + esc(state.bizAddr) +'</small></div>' +
+        '<div class="no"><b>فاتورة</b><span>'+ esc(state.no||'—') +'</span><br><span>'+ esc(state.date||'') +'</span></div>' +
+      '</div>' +
+      '<div class="parties">' +
+        '<div class="box"><h4>فاتورة إلى</h4><p>'+ (esc(state.cliName)||'—') +'</p>' + (state.cliPhone? '<p class="mini">'+esc(state.cliPhone)+'</p>':'') + '</div>' +
+        '<div class="box"><h4>العملة</h4><p>'+ esc(c) +'</p></div>' +
+      '</div>' +
+      '<table><thead><tr><th>الوصف</th><th style="text-align:left">الكمية</th><th style="text-align:left">السعر</th><th style="text-align:left">الإجمالي</th></tr></thead><tbody>'+rows+'</tbody></table>' +
+      '<div class="sums">' +
+        '<div><span>المجموع</span><span>'+money(t.sub)+' '+esc(c)+'</span></div>' +
+        (t.disc? '<div><span>الخصم</span><span>-'+money(t.disc)+' '+esc(c)+'</span></div>':'') +
+        (num(state.taxPct)? '<div><span>الضريبة ('+esc(state.taxPct)+'%)</span><span>'+money(t.tax)+' '+esc(c)+'</span></div>':'') +
+        '<div class="tot"><span>الإجمالي</span><span>'+money(t.total)+' '+esc(c)+'</span></div>' +
+        (t.paid? '<div><span>مدفوع</span><span>'+money(t.paid)+' '+esc(c)+'</span></div>':'') +
+        (t.paid? '<div class="due"><span>الباقي</span><span>'+money(t.due)+' '+esc(c)+'</span></div>':'') +
+      '</div>' +
+      (state.notes? '<div class="notes">'+esc(state.notes)+'</div>':'') +
+      (state.thanks? '<div class="thanks">'+esc(state.thanks)+'</div>':'');
+  }
+
+  form.addEventListener('input', function(e){
+    var el = e.target, k = el.getAttribute && el.getAttribute('data-k');
+    if(!k) return;
+    state[k] = el.value;
+    save(); renderInvoice();
+  });
+
+  document.getElementById('addItem').addEventListener('click', function(){
+    state.items.push({desc:'',qty:'1',price:''});
+    save(); renderItems(); renderInvoice();
+  });
+
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('نبدأ فاتورة جديدة؟ البيانات الحالية هتتمسح من المتصفح.')) return;
+    var items = [{desc:'',qty:'1',price:''}];
+    state = {bizName:state.bizName, bizPhone:state.bizPhone, bizAddr:state.bizAddr, cliName:'', cliPhone:'', no:nextNo(state.no), date:todayISO(), cur:state.cur, discount:'', taxPct:state.taxPct, paid:'', notes:'', thanks:state.thanks||'شكراً لتعاملكم معنا', items:items};
+    save(); fillForm(); renderInvoice();
+  });
+
+  function nextNo(prev){
+    var m = String(prev||'').match(/(\d+)\s*$/);
+    if(!m) return 'INV-0001';
+    var n = String(parseInt(m[1],10)+1);
+    var pad = m[1].length > n.length ? m[1].length : n.length;
+    while(n.length < pad) n = '0'+n;
+    return String(prev).slice(0, m.index) + n;
+  }
+
+  load(); fillForm(); renderInvoice();
+  if(window.runAds) window.runAds();
+})();
+</script>
+</body>
+</html>
